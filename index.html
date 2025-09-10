@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LMS-ESP32 installer</title>
+    <meta
+      name="description"
+      content="Easily allow users to install MicroBlocks on different ESP32 devices."
+    />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="dark light" />
+    <style>
+      body {
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Ubuntu, sans-serif;
+        padding: 0;
+        margin: 0;
+        line-height: 1.4;
+      }
+      .content {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 12px;
+      }
+      h2 {
+        margin-top: 2em;
+      }
+      h3 {
+        margin-top: 1.5em;
+      }
+      a {
+        color: #03a9f4;
+      }
+      .invisible {
+        visibility: hidden;
+      }
+      .hidden {
+        display: none;
+      }
+      esp-web-install-button[install-unsupported] {
+        visibility: inherit;
+      }
+      .content pre {
+        max-width: 100%;
+        overflow-y: scroll;
+      }
+      .footer {
+        margin-top: 24px;
+        border-top: 1px solid #ccc;
+        padding-top: 24px;
+        text-align: center;
+      }
+      .footer .initiative {
+        font-style: italic;
+        margin-top: 16px;
+      }
+      table {
+        border-spacing: 0;
+      }
+      td {
+        padding: 8px;
+        border-bottom: 1px solid #ccc;
+      }
+      .radios li {
+        list-style: none;
+        line-height: 2em;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #333;
+          color: #fff;
+        }
+        a {
+          color: #58a6ff;
+        }
+      }
+    </style>
+ <!--   <script type="module" src="https://unpkg.com/esp-web-tools@8.0.1/dist/web/install-button.js?module"></script> -->
+<script type="module"  src="./install-button.js"> </script>
+
+  </head>
+  <body>
+    <div class="content">
+      <h1>MicroBlocks with LVGL installer</h1>
+      <p>Select your firmware</p>
+      <ul class="radios">
+       <li>
+         <label><input type="radio" name="type" value="MicroBlocks_lms_esp32_st7789" />MicroBlocks 3.47 for LMS-ESP32 v1 and v2 with ST7789</l>
+         <li>
+        <label><input type="radio" name="type" value="MicroBlocks_lms_esp32_ili9341" />MicroBlocks 3.47 for LMS-ESP32 v1 and v2 with ILI9341</l>
+         <li>
+         <label><input type="radio" name="type" value="MicroBlocks_cydc" />MicroBlocks 3.47 for Cheap Yellow Display capactive 2432S024</l> 
+         <li>
+	  <label><input type="radio" name="type" value="MicroBlocks_cydr" />MicroBlocks 3.47 for Cheap Yellow Display resistive 2432S028 (single USB)<li>
+             <li>
+          <label><input type="radio" name="type" value="MicroBlocks_cydr_2usb" />MicroBlocks 3.47 for Cheap Yellow Display resistive 2432S028 (2 USB's)<li>
+             <li>
+          <label><input type="radio" name="type" value="MicroBlocks_iot_bus" />MicroBlocks 3.47 for IOT-BUS<li>
+        <li>
+          <label><input type="radio" name="type" value="MicroBlocks_m5core2" />MicroBlocks 3.47 for M5Stack core 2 <li>
+   </li>
+      </ul>
+      <p class="button-row" align="center">
+        <esp-web-install-button class="invisible"></esp-web-install-button>
+      </p>
+     <p> </p>
+	<p> For the MicroBlocks LVGL library and examples see  <a href="https://github.com/ste7anste7an/smallvm_lms/tree/dev/lvgl_mb"> MicroBlocks LVGL Github </a></p>
+        <p> Here you find some preliminary documentation:  <a href="https://github.com/ste7anste7an/lvgl_for_MicroBlocks"> MicroBlocks LVGL Library documentation</a></p>
+
+    </div>
+    <script>
+      document.querySelectorAll('input[name="type"]').forEach(radio =>
+        radio.addEventListener("change", () => {
+          const button = document.querySelector('esp-web-install-button');
+          button.manifest = `./manifest_${radio.value}.json`;
+          button.classList.remove('invisible');
+        }
+      ));
+    </script>
+  </body>
+</html>

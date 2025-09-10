@@ -1,0 +1,11 @@
+{
+  "name": "MicroBlocks v347 for LMS-ESP32 with ST7789 with LVGL",
+  "version": "v347",
+  "home_assistant_domain": "slim_player",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "firmware/firmware_v347_lms-esp32_st7789_lvgl_20250909_all.bin", "offset": 0 }]
+    }
+  ]
+}

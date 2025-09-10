@@ -1,0 +1,11 @@
+{
+  "name": "MicroBlocks v347 for M5Stack Core 2 with LVGL",
+  "version": "v347",
+  "home_assistant_domain": "slim_player",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "firmware/firmware_mv347_5core2-lvgl_20250909_all.bin", "offset": 0 }]
+    }
+  ]
+}

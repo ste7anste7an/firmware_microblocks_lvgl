@@ -1,0 +1,11 @@
+{
+  "name": "MicroBlocks v347 for the Cheap Yellow Display capacitive 2432S024 with LVGL",
+  "version": "v347",
+  "home_assistant_domain": "slim_player",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "firmware/firmware_v347_cyd-lvgl_20250909_all.bin", "offset": 0 }]
+    }
+  ]
+}

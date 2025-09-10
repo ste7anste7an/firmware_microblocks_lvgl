@@ -1,0 +1,11 @@
+{
+  "name": "MicroBlocks v347 for Cheap Yellow Display resistive 2432s028 with LVGL (single USB)",
+  "version": "v347",
+  "home_assistant_domain": "slim_player",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "firmware/firmware_v347_cydr-lvgl_20250909_all.bin", "offset": 0 }]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "MicroBlocks v347 for IOT-BUS with LVGL",
+  "version": "v347",
+  "home_assistant_domain": "slim_player",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "firmware/firmware_v347_esp32_breakout_20250909_all.bin", "offset": 0 }]
+    }
+  ]
+}
